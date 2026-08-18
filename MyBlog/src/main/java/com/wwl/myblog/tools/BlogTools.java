@@ -78,4 +78,4 @@ public class BlogTools {
                 .map(Document::getText)
                 .toList();
     }
-}
+} 
