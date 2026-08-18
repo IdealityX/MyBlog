@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wwl.myblog.mapper.ArticleMapper">
+
+    <select id="selectAll" resultType="Article">
+        select * from article;
+    </select>
+
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into article (
+        title,
+        summary,
+        content,
+        cover_image,
+        category_id,
+        user_id,
+        view_count,
+        comment_count,
+        status,
+        is_top,
+        create_time,
+        update_time
+        ) values (
+        #{title},
+        #{summary},
+        #{content},
+        #{coverImage},
+        #{categoryId},
+        #{userId},
+        #{viewCount},
+        #{commentCount},
+        #{status},
+        #{isTop},
+        #{createTime},
+        #{updateTime}
+        )
+    </insert>
+
+    <!--    删除文章-->
+    <delete id="deleteById">
+        delete from article where id = #{id}
+    </delete>
+
+    <!--    修改文章（只更新传入的非空字段）-->
+    <update id="updateById" parameterType="Article">
+        update article
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="summary != null">summary = #{summary},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="coverImage != null">cover_image = #{coverImage},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="viewCount != null">view_count = #{viewCount},</if>
+            <if test="commentCount != null">comment_count = #{commentCount},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="isTop != null">is_top = #{isTop},</if>
+            update_time = #{updateTime}
+        </set>
+        where id = #{id}
+    </update>
+</mapper>

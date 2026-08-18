@@ -1,0 +1,228 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "API Documentation",
+    "version" : "1.0"
+  },
+  "paths" : {
+    "/login" : {
+      "post" : {
+        "summary" : "login",
+        "description" : "login",
+        "parameters" : [ {
+          "name" : "username",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "nullable" : false
+          }
+        }, {
+          "name" : "pwd",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "nullable" : false
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : "状态码"
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : "返回信息"
+                    },
+                    "data" : {
+                      "type" : "object",
+                      "properties" : {
+                        "id" : {
+                          "type" : "integer",
+                          "description" : ""
+                        },
+                        "username" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "nickname" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "role" : {
+                          "type" : "integer",
+                          "description" : ""
+                        }
+                      },
+                      "description" : "返回数据"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/register" : {
+      "post" : {
+        "summary" : "register",
+        "description" : "register",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "username" : {
+                    "type" : "string",
+                    "description" : ""
+                  },
+                  "password" : {
+                    "type" : "string",
+                    "description" : ""
+                  },
+                  "nickname" : {
+                    "type" : "string",
+                    "description" : ""
+                  },
+                  "avatar" : {
+                    "type" : "string",
+                    "description" : ""
+                  },
+                  "bio" : {
+                    "type" : "string",
+                    "description" : ""
+                  },
+                  "email" : {
+                    "type" : "string",
+                    "description" : ""
+                  }
+                },
+                "description" : ""
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : "状态码"
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : "返回信息"
+                    },
+                    "data" : {
+                      "type" : "object",
+                      "properties" : {
+                        "id" : {
+                          "type" : "integer",
+                          "description" : ""
+                        },
+                        "username" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "nickname" : {
+                          "type" : "string",
+                          "description" : ""
+                        },
+                        "role" : {
+                          "type" : "integer",
+                          "description" : ""
+                        }
+                      },
+                      "description" : "返回数据"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/logout" : {
+      "get" : {
+        "summary" : "logout",
+        "description" : "logout",
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "integer",
+                      "description" : "状态码"
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "description" : "返回信息"
+                    },
+                    "data" : {
+                      "type" : "object",
+                      "properties" : {
+                        "key" : {
+                          "type" : "object",
+                          "properties" : { }
+                        }
+                      },
+                      "description" : "返回数据"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "com.wwl.myblog.pojo.desensitized.DesensitizedUser" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "description" : ""
+          },
+          "username" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "nickname" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "role" : {
+            "type" : "integer",
+            "description" : ""
+          }
+        },
+        "description" : "返回数据"
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: MyBlog
+
+  # 数据库配置
+  datasource:
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    url: jdbc:mysql://localhost:3306/myblog?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  ai:
+    # Deepseek 通话模型
+    deepseek:
+          api-key: ${DEEPSEEK_API_KEY}
+    # 硅基流动 Embedding 配置（RAG 向量化）
+    #所以完整的一次向量化请求 = 地址（base-url）+ 刷卡（key）+ 说清楚用哪个模型（model）+ 给文本。
+    embedding:
+      siliconflow:
+        api-key: ${EMBEDDING_API_KEY}
+        base-url: https://api.siliconflow.cn/v1
+        model: BAAI/bge-m3
+#    驼峰转换
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  type-aliases-package: com.wwl.myblog.pojo
+  mapper-locations: classpath:mapper/*.xml
+
+logging:
+  level:
+    com.wwl.myblog.mapper: DEBUG  # 你的Mapper包路径
+    org.mybatis: DEBUG
+
+#    spring AI
+#    redis配置
