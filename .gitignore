@@ -23,3 +23,7 @@ Thumbs.db
 
 # 学习练习文件（默写草稿，不属于项目代码）
 MyBlog/src/main/java/com/wwl/myblog/text/
+
+# 前端
+frontend/node_modules/
+frontend/dist/

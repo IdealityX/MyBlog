@@ -10,6 +10,8 @@ public interface ArticleService {
     //查询所有
     List<Article> selectAll();
 
+    Article selectById(int id);
+
     //添加文章
     Article insert(ArticleDto article);
 

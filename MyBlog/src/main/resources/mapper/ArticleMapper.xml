@@ -8,6 +8,10 @@
         select * from article;
     </select>
 
+    <select id="selectById" resultType="Article">
+        select * from article where id = #{id}
+    </select>
+
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
         insert into article (

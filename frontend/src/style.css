@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+
+:root {
+  --bg: #f7f5f0;
+  --ink: #2a2824;
+  --ink-soft: #5c574e;
+  --muted: #9a948a;
+  --line: #e8e2d6;
+  --accent: #2b4c7e;
+  --ok: #3d6b4f;
+  --danger: #9b2c2c;
+  --font-serif: 'Source Serif 4', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(680px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  border-bottom: 1px solid transparent;
+}
+
+.btn:hover {
+  color: var(--ink);
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--ink);
+  border: none;
+  padding: 9px 18px;
+}
+
+.btn-primary:hover {
+  background: #111;
+  color: #fff;
+}
+
+.btn-accent,
+.btn-ghost {
+  padding: 0;
+  color: var(--accent);
+  background: none;
+}
+
+.btn-accent:hover,
+.btn-ghost:hover {
+  color: var(--ink);
+}
+
+.btn-danger {
+  padding: 0;
+  color: var(--danger);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.msg {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: var(--ink-soft);
+}
+
+.msg.error {
+  color: var(--danger);
+}
+
+.msg.success {
+  color: var(--ok);
+}
+
+.tag {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tag.top {
+  color: var(--accent);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 8px 0 10px;
+  color: var(--ink);
+  outline: none;
+  border-radius: 0;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-bottom-color: var(--ink);
+}
+
+.form-group textarea {
+  min-height: 240px;
+  resize: vertical;
+  line-height: 1.8;
+}

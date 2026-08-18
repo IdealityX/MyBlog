@@ -22,6 +22,11 @@ public class ArticleServiceImpl implements ArticleService {
         return articleMapper.selectAll();
     }
 
+    @Override
+    public Article selectById(int id) {
+        return articleMapper.selectById(id);
+    }
+
     //添加文章
     @Override
     public Article insert(ArticleDto articleDto) {
@@ -34,6 +39,7 @@ public class ArticleServiceImpl implements ArticleService {
         article.setUserId(articleDto.getUserId());
         article.setViewCount(articleDto.getViewCount());
         article.setCommentCount(articleDto.getCommentCount());
+        article.setStatus(articleDto.getStatus());
         article.setIsTop(articleDto.getIsTop());
         article.setCreateTime(new Date());
         article.setUpdateTime(new Date());

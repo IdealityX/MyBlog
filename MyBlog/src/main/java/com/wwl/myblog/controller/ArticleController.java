@@ -33,6 +33,15 @@ public class ArticleController {
     }
 
     /**
+     * 根据 id 查询文章详情
+     */
+    @GetMapping("/{id}")
+    public Result<Article> selectById(@PathVariable int id) {
+        Article article = articleServiceImpl.selectById(id);
+        return article != null ? Result.success("查询成功", article) : Result.fail("文章不存在");
+    }
+
+    /**
      * 添加文章（仅管理员，由 LoginInterceptor 统一校验登录与权限）
      * 成功后返回到首页（并显示刚才增加的为第一条显示）
      */

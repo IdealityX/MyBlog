@@ -33,6 +33,10 @@ public class LoginInterceptor implements HandlerInterceptor {
     @Override
 
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            return true;
+        }
+
         Object attribute = request.getSession().getAttribute(SESSION_KEY);
 
         // 1. 未登录：拦截
@@ -56,6 +60,7 @@ public class LoginInterceptor implements HandlerInterceptor {
     /**
      * 判断是否写操作（增删改）
      */
+
     private boolean isWriteOperation(HttpServletRequest request) {
         String method = request.getMethod();
         return "POST".equalsIgnoreCase(method)

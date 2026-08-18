@@ -11,6 +11,8 @@ public interface ArticleMapper {
     //查询所有
     List<Article> selectAll();
 
+    Article selectById(int id);
+
     Integer insert(Article article);
 
     //删除文章
