@@ -14,14 +14,17 @@ public class WebConfig implements WebMvcConfigurer {
      * 2. LoginInterceptor：是拦截器的【具体实现类】。负责编写“拦截到请求后具体执行的校验逻辑”（如验证Token、判断管理员权限等）。
      * 简单来说：WebConfig 决定“在哪里设卡”，LoginInterceptor 决定“设卡后怎么检查证件”。
      */
-    // 添加拦截器（只拦文章写操作：登录 + 管理员校验）
+    // 添加拦截器（文章写操作：登录 + 管理员校验；AI 接口：登录即可用，防 API 额度被盗刷）
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new LoginInterceptor())
                 .addPathPatterns(
                         "/wwl/article/insert",
                         "/wwl/article/delete/**",
-                        "/wwl/article/update/**"
+                        "/wwl/ai/**",
+                        "/wwl/comment/addComment",
+                        "/wwl/comment/deleteComment/**"
+
                 );
     }
 

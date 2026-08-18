@@ -1,4 +1,4 @@
-package com.wwl.myblog.pojo;
+package com.wwl.myblog.pojo.category;
 
 
 import lombok.AllArgsConstructor;
@@ -9,10 +9,8 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class category {
+public class CategoryDTO {
     private Integer id;
     private String categoryName;
     private Integer sort;
-    private String createTime;
-    private String updateTime;
 }

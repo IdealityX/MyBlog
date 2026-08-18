@@ -31,7 +31,6 @@ public class LoginInterceptor implements HandlerInterceptor {
      * 是的，preHandle 是在请求进入 Controller 之前（即接受请求返回数据之前）执行的拦截方法。
      */
     @Override
-
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             return true;
@@ -54,19 +53,39 @@ public class LoginInterceptor implements HandlerInterceptor {
             }
         }
 
+        //删除评论操作
+        if(isDeleteOperation(request)){
+            DesensitizedUser user = (DesensitizedUser) attribute;
+            if (user.getRole() == null || user.getRole() != ROLE_ADMIN) {
+                writeJson(response, 403, "权限不足，仅管理员可操作");
+                return false;
+            }
+        }
+
         return true;
     }
 
     /**
      * 判断是否写操作（增删改）
+     * 例外：AI 接口（/wwl/ai/**）虽然是 POST，但本质是"读 + 生成"，
+     * 登录即可使用，不做管理员校验（否则普通用户无法使用 AI 对话）
      */
-
     private boolean isWriteOperation(HttpServletRequest request) {
         String method = request.getMethod();
-        return "POST".equalsIgnoreCase(method)
+        return ("POST".equalsIgnoreCase(method)
                 || "PUT".equalsIgnoreCase(method)
-                || "DELETE".equalsIgnoreCase(method); 
+                || "DELETE".equalsIgnoreCase(method))
+                && !request.getRequestURI().startsWith("/wwl/ai/");
     }
+
+    /**
+     * 判断是否删除操作（）
+     */
+    private boolean isDeleteOperation(HttpServletRequest request){
+        String qString = request.getMethod();
+        return "DELETE".equalsIgnoreCase(qString);
+    }
+
 
     /**
      * 输出 JSON 错误响应
